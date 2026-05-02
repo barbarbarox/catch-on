@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>catch on - Platform Pelatihan Bahasa Inggris</title>
+    <meta name="description" content="Platform pelatihan bahasa Inggris terbaik. Persiapkan IELTS, TOEFL, dan TOEP dengan metode gamifikasi interaktif bersama catch on.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">catch<span>on</span></a>
+            <div class="nav-menu" id="nav-menu">
+                <a href="index.html" class="nav-link active-link">Home</a>
+                <a href="courses.html" class="nav-link">Courses</a>
+                <a href="quiz.html" class="nav-link">Quizzes</a>
+                <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+            </div>
+            <button class="hamburger" id="menu-toggle" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero with DotGrid -->
+    <header class="hero dot-grid-bg"
+        data-dot-size="5"
+        data-gap="17"
+        data-base-color="#0d0820"
+        data-active-color="#8b5cf6"
+        data-proximity="160"
+        data-shock-radius="300"
+        data-shock-strength="10"
+        data-scale-boost="3.5">
+        <div class="hero-overlay"></div>
+        <div class="container" style="position:relative;z-index:2;">
+            <div class="hero-content">
+                <div class="hero-badge animate-fade-down">Platform Pelatihan Bahasa Inggris #1</div>
+                <h1 class="hero-title animate-fade-down">Tingkatkan Kemampuan<br>Bahasa Inggris Anda</h1>
+                <p class="hero-subtitle animate-fade-up delay-1">Kuasai IELTS, TOEFL, dan TOEP dengan platform belajar gamifikasi kami. Raih XP, jaga streak, dan jadilah yang terdepan!</p>
+                <div class="hero-actions animate-fade-up delay-2">
+                    <a href="courses.html" class="btn btn-primary btn-lg">Jelajahi Kursus</a>
+                    <a href="quiz.html" class="btn btn-glass btn-lg">Coba Kuis Gratis</a>
+                </div>
+            </div>
+            <div id="hero-stats" class="hero-stats animate-fade-up delay-3"></div>
+        </div>
+    </header>
+
+    <!-- Featured Programs -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 3rem;">
+                <div class="section-badge reveal">Program Unggulan</div>
+                <h2 class="reveal">Pilih Program Pelatihan Anda</h2>
+                <p class="reveal" style="color:var(--text-secondary);">Dirancang oleh para ahli untuk hasil yang optimal</p>
+            </div>
+            <div id="featured-courses" class="grid"></div>
+            <div class="text-center" style="margin-top: 3rem;">
+                <a href="courses.html" class="btn btn-outline reveal">Lihat Semua Program</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 3rem;">
+                <div class="section-badge reveal">Testimoni</div>
+                <h2 class="reveal">Kisah Sukses Peserta</h2>
+                <p class="reveal" style="color:var(--text-secondary);">Bergabunglah dengan ribuan peserta yang telah meraih skor impian mereka</p>
+            </div>
+            <div class="grid" id="testimonials-track"></div>
+        </div>
+    </section>
+
+    <!-- CTA Section with DotGrid -->
+    <section class="section cta-section dot-grid-bg"
+        data-dot-size="5"
+        data-gap="17"
+        data-base-color="#0d0820"
+        data-active-color="#e879f9"
+        data-proximity="155"
+        data-shock-radius="290"
+        data-shock-strength="9"
+        data-scale-boost="3.2">
+        <div class="cta-overlay"></div>
+        <div class="container text-center" style="position:relative;z-index:2;">
+            <h2 class="reveal" style="color:white;">Siap Memulai Perjalanan Belajar Anda?</h2>
+            <p class="reveal" style="margin-bottom:2rem;color:rgba(255,255,255,0.8);font-size:1.125rem;">Bergabunglah dengan catch on hari ini dan akses semua fitur interaktif kami.</p>
+            <a href="courses.html" class="btn btn-white btn-lg reveal">Mulai Sekarang</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo footer-logo">catch<span>on</span></a>
+                    <p>Platform pelatihan bahasa Inggris terbaik untuk persiapan IELTS, TOEFL, dan TOEP.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigasi</h4>
+                    <a href="index.html">Home</a>
+                    <a href="courses.html">Courses</a>
+                    <a href="quiz.html">Quizzes</a>
+                    <a href="leaderboard.html">Leaderboard</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Program</h4>
+                    <a href="courses.html">IELTS Academic</a>
+                    <a href="courses.html">TOEFL iBT</a>
+                    <a href="courses.html">TOEFL ITP</a>
+                    <a href="courses.html">TOEP Intensive</a>
+                </div>
+                <div class="footer-contact">
+                    <h4>Kontak</h4>
+                    <p>Jl. Bathin Alam, Sungai Alam<br>Bengkalis, Riau 28711</p>
+                    <a href="mailto:muhammademirarkansyah@gmail.com">muhammademirarkansyah@gmail.com</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 catch on. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast-container"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/gamification.js"></script>
+    <script src="js/dotgrid.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

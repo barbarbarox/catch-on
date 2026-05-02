@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Interaktif - catch on</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">catch<span>on</span></a>
+            <div class="nav-menu" id="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="courses.html" class="nav-link">Courses</a>
+                <a href="quiz.html" class="nav-link active-link">Quizzes</a>
+                <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+            </div>
+            <button class="hamburger" id="menu-toggle" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div style="padding-top: 100px;"></div>
+
+    <section class="section" style="padding-top: 2rem;">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 2rem;">
+                <div class="section-badge reveal">Latihan Soal</div>
+                <h1 class="reveal">Mesin Kuis Interaktif</h1>
+                <p class="reveal" style="color:var(--text-secondary);">Uji kemampuan Anda dalam kondisi ujian yang realistis</p>
+            </div>
+            <div id="quiz-container" class="quiz-container reveal"></div>
+        </div>
+    </section>
+
+    <div id="toast-container"></div>
+    <script src="js/data.js"></script>
+    <script src="js/gamification.js"></script>
+    <script src="js/quiz-engine.js"></script>
+    <script src="js/dotgrid.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

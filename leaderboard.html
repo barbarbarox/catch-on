@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard Global - catch on</title>
+    <meta name="description" content="Papan peringkat global catch on. Lihat posisi Anda dan bersaing dengan pelajar dari seluruh dunia.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+    /* ── Leaderboard Page Styles ── */
+    .lb-page-hero {
+        min-height: 280px;
+        display: flex;
+        align-items: flex-end;
+        padding-bottom: 3rem;
+        padding-top: 6rem;
+        background: linear-gradient(135deg, #120c24 0%, #2d1055 60%, #1a0832 100%);
+        position: relative;
+        overflow: hidden;
+    }
+    /* Podium */
+    .podium-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        gap: 1.5rem;
+        margin: 0 auto 3.5rem;
+        max-width: 700px;
+        perspective: 800px;
+    }
+    .podium-place {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: pointer;
+        transition: transform 0.35s cubic-bezier(.34,1.56,.64,1);
+    }
+    .podium-place:hover { transform: translateY(-8px) scale(1.04); }
+    .podium-avatar {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-heading);
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 0.75rem;
+        border: 4px solid white;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+        position: relative;
+        transition: transform 0.3s;
+    }
+    .podium-place:hover .podium-avatar { transform: rotate(-5deg); }
+    .podium-avatar.rank-1 { width: 88px; height: 88px; font-size: 1.6rem; background: linear-gradient(135deg, #ffd700, #ffaa00); border-color: #ffd700; }
+    .podium-avatar.rank-2 { background: linear-gradient(135deg, #c0c0c0, #a8a8a8); border-color: #c0c0c0; }
+    .podium-avatar.rank-3 { background: linear-gradient(135deg, #cd7f32, #b06a28); border-color: #cd7f32; }
+    .crown-icon {
+        position: absolute;
+        top: -22px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 28px;
+        height: 28px;
+        color: #ffd700;
+        filter: drop-shadow(0 2px 6px rgba(255,200,0,0.6));
+    }
+    .podium-name {
+        font-weight: 700;
+        font-size: 0.95rem;
+        text-align: center;
+        margin-bottom: 0.2rem;
+        white-space: nowrap;
+    }
+    .podium-xp {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+    }
+    .podium-block {
+        width: 110px;
+        border-radius: 12px 12px 0 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem 0.5rem;
+        font-family: var(--font-heading);
+        font-weight: 800;
+        color: white;
+        transition: height 0.8s cubic-bezier(.34,1.56,.64,1);
+    }
+    .podium-block.rank-1 { height: 130px; background: linear-gradient(160deg, #7C3AED, #462C7D); box-shadow: 0 -4px 24px rgba(124,58,237,0.4); }
+    .podium-block.rank-2 { height: 96px; background: linear-gradient(160deg, #4a4a6a, #2d2d4a); }
+    .podium-block.rank-3 { height: 72px; background: linear-gradient(160deg, #6b4c34, #4a3024); }
+    .podium-rank-num { font-size: 2.5rem; line-height: 1; }
+    .podium-block small { font-size: 0.7rem; opacity: 0.8; letter-spacing: 1px; }
+
+    /* Leaderboard table */
+    .lb-section { max-width: 860px; margin: 0 auto; padding: 0 1rem 4rem; }
+    .lb-filter-row {
+        display: flex;
+        gap: 0.75rem;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .lb-tab {
+        padding: 0.5rem 1.25rem;
+        border-radius: 100px;
+        border: 2px solid var(--border);
+        background: transparent;
+        color: var(--text-secondary);
+        font-weight: 600;
+        font-size: 0.875rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: var(--font-body);
+    }
+    .lb-tab:hover { border-color: var(--primary); color: var(--primary); }
+    .lb-tab.active { background: var(--primary); border-color: var(--primary); color: white; }
+
+    .lb-card {
+        background: var(--bg-primary);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+    }
+    .lb-header-row {
+        display: grid;
+        grid-template-columns: 60px 1fr 90px 90px 70px;
+        gap: 1rem;
+        padding: 0.875rem 1.5rem;
+        background: var(--bg-secondary);
+        border-bottom: 1px solid var(--border);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--text-secondary);
+        font-weight: 700;
+    }
+    .lb-row {
+        display: grid;
+        grid-template-columns: 60px 1fr 90px 90px 70px;
+        gap: 1rem;
+        padding: 1rem 1.5rem;
+        align-items: center;
+        border-bottom: 1px solid var(--border);
+        transition: background 0.2s;
+        cursor: pointer;
+    }
+    .lb-row:last-child { border-bottom: none; }
+    .lb-row:hover { background: var(--bg-secondary); }
+    .lb-row.gold-row { background: linear-gradient(90deg, rgba(255,215,0,0.08), transparent); }
+    .lb-row.silver-row { background: linear-gradient(90deg, rgba(192,192,192,0.06), transparent); }
+    .lb-row.bronze-row { background: linear-gradient(90deg, rgba(205,127,50,0.06), transparent); }
+
+    .lb-rank-cell {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .rank-medal {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 0.875rem;
+    }
+    .rank-medal.gold { background: linear-gradient(135deg,#ffd700,#ffaa00); color: #7a4e00; }
+    .rank-medal.silver { background: linear-gradient(135deg,#d0d0d0,#a0a0a0); color: #4a4a4a; }
+    .rank-medal.bronze { background: linear-gradient(135deg,#cd7f32,#a0622a); color: white; }
+    .rank-medal.normal { background: var(--bg-tertiary); color: var(--text-secondary); }
+
+    .lb-user-cell { display: flex; align-items: center; gap: 0.875rem; }
+    .lb-avi {
+        width: 44px; height: 44px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700; font-size: 0.875rem; color: white;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        flex-shrink: 0;
+    }
+    .lb-user-info { display: flex; flex-direction: column; }
+    .lb-user-name { font-weight: 700; font-size: 0.95rem; }
+    .lb-user-country { font-size: 0.8rem; color: var(--text-secondary); }
+
+    .lb-xp-cell { font-weight: 700; color: var(--primary); font-size: 0.95rem; }
+    .lb-streak-cell { font-weight: 600; color: var(--streak-color); font-size: 0.9rem; display: flex; align-items: center; gap: 0.3rem; }
+    .lb-level-cell {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .lv-badge {
+        background: var(--primary);
+        color: white;
+        padding: 0.2rem 0.65rem;
+        border-radius: 100px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        font-family: var(--font-heading);
+    }
+
+    .lb-info-banner {
+        text-align: center;
+        padding: 1.5rem;
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+        border-top: 1px solid var(--border);
+        margin-top: 1rem;
+    }
+
+    @media (max-width: 640px) {
+        .lb-header-row, .lb-row {
+            grid-template-columns: 50px 1fr 70px 60px;
+        }
+        .lb-level-cell { display: none; }
+        .lb-header-row .col-level { display: none; }
+        .podium-block { width: 85px; }
+        .podium-block.rank-1 { height: 110px; }
+        .podium-block.rank-2 { height: 80px; }
+        .podium-block.rank-3 { height: 60px; }
+    }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">catch<span>on</span></a>
+            <div class="nav-menu" id="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="courses.html" class="nav-link">Courses</a>
+                <a href="quiz.html" class="nav-link">Quizzes</a>
+                <a href="leaderboard.html" class="nav-link active-link">Leaderboard</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+            </div>
+            <button class="hamburger" id="menu-toggle" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="lb-page-hero dot-grid-bg"
+        data-dot-size="5"
+        data-gap="18"
+        data-base-color="#120c24"
+        data-active-color="#ffd700"
+        data-proximity="120"
+        data-shock-radius="220"
+        data-shock-strength="5">
+        <div class="hero-overlay"></div>
+        <div class="container" style="position:relative;z-index:2;">
+            <div class="section-badge" style="background:rgba(255,215,0,0.15);color:#ffd700;border-color:rgba(255,215,0,0.3);">Kompetisi Global</div>
+            <h1 style="color:white;font-size:2.75rem;margin-bottom:0.5rem;">Papan Peringkat</h1>
+            <p style="color:rgba(255,255,255,0.7);">Bersaing dengan pelajar dari seluruh dunia. Ranking direset setiap Senin!</p>
+        </div>
+    </div>
+
+    <!-- Podium Section -->
+    <section class="section" style="padding-bottom:2rem;">
+        <div class="container">
+            <div class="podium-wrapper" id="podium-wrapper"></div>
+        </div>
+    </section>
+
+    <!-- Full Leaderboard Table -->
+    <div class="lb-section">
+        <div class="lb-filter-row">
+            <button class="lb-tab active" data-prog="all">Semua</button>
+            <button class="lb-tab" data-prog="IELTS">IELTS</button>
+            <button class="lb-tab" data-prog="TOEFL iBT">TOEFL iBT</button>
+            <button class="lb-tab" data-prog="TOEFL ITP">TOEFL ITP</button>
+            <button class="lb-tab" data-prog="TOEP">TOEP</button>
+        </div>
+        <div class="lb-card">
+            <div class="lb-header-row">
+                <div>Rank</div>
+                <div>Peserta</div>
+                <div style="text-align:right;">XP</div>
+                <div style="text-align:center;">Streak</div>
+                <div class="col-level" style="text-align:center;">Level</div>
+            </div>
+            <div id="leaderboard-table"></div>
+        </div>
+        <div class="lb-info-banner">
+            Ranking diperbarui setiap hari. Terus belajar untuk naik peringkat!
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo footer-logo">catch<span>on</span></a>
+                    <p>Platform pelatihan bahasa Inggris terbaik untuk persiapan IELTS, TOEFL, dan TOEP.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigasi</h4>
+                    <a href="index.html">Home</a>
+                    <a href="courses.html">Courses</a>
+                    <a href="quiz.html">Quizzes</a>
+                    <a href="leaderboard.html">Leaderboard</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Program</h4>
+                    <a href="courses.html">IELTS Academic</a>
+                    <a href="courses.html">TOEFL iBT</a>
+                    <a href="courses.html">TOEFL ITP</a>
+                    <a href="courses.html">TOEP Intensive</a>
+                </div>
+                <div class="footer-contact">
+                    <h4>Kontak</h4>
+                    <p>Jl. Bathin Alam, Sungai Alam<br>Bengkalis, Riau 28711</p>
+                    <a href="mailto:muhammademirarkansyah@gmail.com">muhammademirarkansyah@gmail.com</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 catch on. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast-container"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/gamification.js"></script>
+    <script src="js/dotgrid.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+    function renderPodium(data) {
+        const top3 = data.slice(0, 3);
+        // Re-order: 2nd, 1st, 3rd
+        const order = [top3[1], top3[0], top3[2]];
+        const displayRanks = [2, 1, 3];
+        const rankClasses = ['rank-2','rank-1','rank-3'];
+        const blockClasses = ['rank-2','rank-1','rank-3'];
+        document.getElementById('podium-wrapper').innerHTML = order.map((u, i) => {
+            if (!u) return '';
+            const r = displayRanks[i];
+            const crownSvg = r === 1 ? `<svg class="crown-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L2 6l5 4 5-7 5 7 5-4-3 10H5zm1.5 2h11a1 1 0 010 2h-11a1 1 0 010-2z"/></svg>` : '';
+            return `
+            <div class="podium-place" title="${u.name} — ${u.xp.toLocaleString()} XP">
+                <div class="podium-avatar ${rankClasses[i]}" style="animation-delay:${i*0.15}s">
+                    ${crownSvg}
+                    ${u.initials}
+                </div>
+                <div class="podium-name">${u.name}</div>
+                <div class="podium-xp">${u.xp.toLocaleString()} XP</div>
+                <div class="podium-block ${blockClasses[i]}">
+                    <span class="podium-rank-num">#${r}</span>
+                    <small>Lv.${u.level}</small>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    function renderLBTable(data) {
+        const medalClass = ['gold','silver','bronze'];
+        document.getElementById('leaderboard-table').innerHTML = data.map((u, i) => {
+            const rowClass = i < 3 ? ['gold-row','silver-row','bronze-row'][i] : '';
+            const medalC = i < 3 ? medalClass[i] : 'normal';
+            return `
+            <div class="lb-row ${rowClass}" style="animation-delay:${i*0.05}s">
+                <div class="lb-rank-cell">
+                    <div class="rank-medal ${medalC}">${i < 3 ? '&#${[9312,9313,9314][i]};' : u.rank}</div>
+                </div>
+                <div class="lb-user-cell">
+                    <div class="lb-avi">${u.initials}</div>
+                    <div class="lb-user-info">
+                        <span class="lb-user-name">${u.name}</span>
+                        <span class="lb-user-country">${u.country} &bull; ${u.program}</span>
+                    </div>
+                </div>
+                <div class="lb-xp-cell" style="text-align:right;">${u.xp.toLocaleString()} XP</div>
+                <div class="lb-streak-cell" style="justify-content:center;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--streak-color)"><path d="M13 2.05v2.02c3.95.49 7 3.85 7 7.93 0 3.21-1.81 6-4.72 7.72L13 17v5h5l-1.22-1.22C19.91 19.07 22 15.76 22 12c0-5.18-3.95-9.45-9-9.95zM11 2.05C5.95 2.55 2 6.82 2 12c0 3.76 2.09 7.07 5.22 8.78L6 22h5V2.05z"/></svg>
+                    ${u.streak}d
+                </div>
+                <div class="lb-level-cell col-level">
+                    <span class="lv-badge">Lv.${u.level}</span>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    // Fix medal unicode
+    function renderLBTableFixed(data) {
+        const medals = ['1', '2', '3'];
+        const medalClass = ['gold','silver','bronze'];
+        document.getElementById('leaderboard-table').innerHTML = data.map((u, i) => {
+            const rowClass = i < 3 ? ['gold-row','silver-row','bronze-row'][i] : '';
+            const medalC = i < 3 ? medalClass[i] : 'normal';
+            const rankLabel = i < 3 ? medals[i] : u.rank;
+            return `
+            <div class="lb-row ${rowClass}">
+                <div class="lb-rank-cell">
+                    <div class="rank-medal ${medalC}">${rankLabel}</div>
+                </div>
+                <div class="lb-user-cell">
+                    <div class="lb-avi">${u.initials}</div>
+                    <div class="lb-user-info">
+                        <span class="lb-user-name">${u.name}</span>
+                        <span class="lb-user-country">${u.country} &bull; ${u.program}</span>
+                    </div>
+                </div>
+                <div class="lb-xp-cell" style="text-align:right;">${u.xp.toLocaleString()} XP</div>
+                <div class="lb-streak-cell" style="justify-content:center;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--streak-color)" style="flex-shrink:0"><path d="M13.5 .67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67z"/></svg>
+                    ${u.streak}d
+                </div>
+                <div class="lb-level-cell col-level">
+                    <span class="lv-badge">Lv.${u.level}</span>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    // Init on load
+    document.addEventListener('DOMContentLoaded', () => {
+        renderPodium(LEADERBOARD);
+        renderLBTableFixed(LEADERBOARD);
+
+        // Filter tabs
+        document.querySelectorAll('.lb-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.lb-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                const prog = tab.dataset.prog;
+                const filtered = prog === 'all'
+                    ? LEADERBOARD
+                    : LEADERBOARD.filter(u => u.program === prog);
+                const re_ranked = filtered.map((u,i) => ({...u, rank: i+1}));
+                renderPodium(re_ranked);
+                renderLBTableFixed(re_ranked);
+            });
+        });
+    });
+    </script>
+</body>
+</html>
